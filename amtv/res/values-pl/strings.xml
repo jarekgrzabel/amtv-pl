@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movie_service">AMTV PL · Dźwięk filmów SkyFolio</string>
+    <string name="movie_explanation">Rozpoznaje przycisk głośnika w filmach podczas pokazu SkyFolio uruchomionego z AMTV PL. Wstrzymuje muzykę na czas dźwięku filmu i wznawia ją po powrocie do zdjęć. Bez przejmowania pilota i odczytu ekranu.</string>
+    <string name="status_starting">Uruchamianie…</string>
+    <string name="status_opening">Otwieranie Apple Music…</string>
+    <string name="status_interface">Wczytywanie interfejsu…</string>
+    <string name="status_region">Otwieranie Apple Music dla Twojego regionu…</string>
+    <string name="status_play">Rozpoczynanie odtwarzania…</string>
+    <string name="slides_unavailable">Nie udało się uruchomić pokazu. Sprawdź, czy SkyFolio jest wygaszaczem ekranu.</string>
+    <string name="error_open">Nie udało się otworzyć %1$s</string>
+    <string name="error_retry">Naciśnij OK, aby spróbować ponownie</string>
+</resources>

@@ -1,0 +1,35 @@
+# Build and test products
+**/build/
+**/node_modules/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.aar
+*.jar
+*.class
+*.zip
+*.log
+
+# Local signing and credentials
+**/signing/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pass
+*.pem
+*.key
+*.mobileprovision
+.env
+.env.*
+local.properties
+keystore.properties
+
+# Local tools and devices
+**/platform-tools/
+**/captures/
+**/device-data/
+.idea/
+.vscode/
+.DS_Store

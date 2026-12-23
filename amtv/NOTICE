@@ -1,0 +1,26 @@
+AMTV — Apple Music for Android TV & Google TV (unofficial)
+Copyright (c) 2026 megarohas. Licensed under the MIT License (see LICENSE).
+
+Third-party material
+--------------------
+Icons: several glyphs in res/raw/tv_core.js (play, pause, next, previous, shuffle,
+repeat, search, home, settings and others) and the music note in the launcher icon
+and banner are based on Material Icons by Google, licensed under the Apache License,
+Version 2.0: https://github.com/google/material-design-icons/blob/master/LICENSE
+
+Trademarks
+----------
+Apple, Apple Music and Apple ID are trademarks of Apple Inc. This project is not
+affiliated with, authorized or endorsed by Apple Inc. It contains no Apple fonts,
+icons or logos, and it does not circumvent DRM: playback is done by Apple's own web
+player (music.apple.com) with the device's Widevine.
+
+AMTV PL · 1.0.9-pl.9
+Local adaptation of megarohas/AMTV 1.0.9 (764ee1527677607aeeadb8ace1ca5454c00aa199).
+Polish localization, remote navigation, sign-in screen and WebView privacy changes.
+Manual and configurable automatic SkyFolio slideshow support on Sony Google TV.
+Synchronized lyrics by default, with playback position and library lookup fixes.
+SkyFolio captions and optional LRCLIB lookup for missing lyrics.
+
+AndroidX WebKit 1.10.0, The Android Open Source Project, Apache License 2.0.
+See Apache-2.0.txt.
