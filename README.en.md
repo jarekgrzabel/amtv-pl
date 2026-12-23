@@ -1,10 +1,14 @@
 # AMTV PL
 
-[Polski](README.md) · **English** · [Build](#build) · [Privacy](#privacy) · [Contributor guide](AGENTS.md)
+[Polski](README.md) · **English** · [Build](#build) · [Privacy](#privacy) · [Credits](#credits)
+
+> **Original project — [megarohas/apple-music-android-tv](https://github.com/megarohas/apple-music-android-tv)**
+>
+> Codex created this Polish adaptation of [AMTV 1.0.9](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). Thank you to the author and contributors of AMTV.
 
 Listen to Apple Music on Android TV or Google TV with your remote. Follow the lyrics next to the album cover or over a SkyFolio slideshow.
 
-**Codex created this Polish adaptation** of [AMTV 1.0.9 by megarohas](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). This independent project has no affiliation with or endorsement from Apple.
+AMTV PL is an independent project. Apple has no affiliation with this project and does not endorse it.
 
 | Version | Requirements |
 | --- | --- |
@@ -123,6 +127,18 @@ bash test/session.sh
 ```
 
 The local tests simulate MusicKit, sign-in and remote input. They also cover captions, interruptions for video sound, lyric matching and transitions between the player and slideshow. No Apple account is needed for these tests. Live playback and screensaver integration require testing on the target device.
+
+## Credits
+
+We carry forward the [original AMTV acknowledgements](https://github.com/megarohas/apple-music-android-tv/blob/764ee1527677607aeeadb8ace1ca5454c00aa199/README.md#credits).
+
+- **[megarohas](https://github.com/megarohas)** — creator of [AMTV](https://github.com/megarohas/apple-music-android-tv), including the TV interface, remote navigation and synchronised Apple Music lyrics. © 2026 megarohas.
+- **[JObersi10/apple-music-tv](https://github.com/JObersi10/apple-music-tv)** — the original AMTV author credits this project's research into Apple's web API and ideas for TV navigation. AMTV did not copy code from that project.
+- **[NeoNathoon](https://github.com/NeoNathoon)** — French translation of AMTV.
+- **[Google Material Icons](https://github.com/google/material-design-icons)** — the basis for AMTV’s icons, under Apache License 2.0.
+- **[Apple MusicKit on the Web](https://developer.apple.com/musickit/)** — the player and API used by AMTV.
+
+**Codex created the PL adaptation.** It adds Polish localisation, sign-in and library fixes, SkyFolio integration and optional lyric lookup through [LRCLIB](https://lrclib.net/). It also uses [AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit).
 
 ## Code and licences
 

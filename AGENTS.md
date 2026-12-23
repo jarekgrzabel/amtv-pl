@@ -2,6 +2,10 @@
 
 These instructions apply throughout the repository. Run commands from the repository root.
 
+## Project attribution
+
+AMTV PL adapts [AMTV 1.0.9 by megarohas](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). Preserve the upstream links, copyright, both MIT licence files, the full original notice in `amtv/NOTICE` and third-party credits in both READMEs. Credit Codex for the PL adaptation. When updating the base, compare the original credits and notices with this repository and carry forward any new acknowledgements.
+
 ## Code map
 
 - `amtv/AndroidManifest.xml` defines the package `pl.dom.amtv`, version, TV launcher and permissions. Keep Java changes compatible with Java 8 source syntax and Android API 29.
