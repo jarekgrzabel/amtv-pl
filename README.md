@@ -1,87 +1,131 @@
-# AMTV PL dla Google TV
+# AMTV PL
 
-Polska adaptacja otwartoźródłowego projektu [AMTV 1.0.9](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). To niezależny klient. Wymaga internetu i aktywnej subskrypcji Apple Music. Interfejs Android TV obsługuje pilota, a muzykę odtwarza serwis music.apple.com w systemowym komponencie WebView. Telefon nie musi przesyłać dźwięku. W tej wersji nie przewidziano Lossless, Dolby Atmos ani pobierania muzyki offline.
+**Polski** · [English](README.en.md) · [Kompilacja](#kompilacja) · [Prywatność](#prywatność) · [Praca z kodem](AGENTS.md)
 
-Lokalna kopia źródeł **1.0.9-pl.9** odpowiadająca wersji sprawdzonej na telewizorze. Odtwarzacz otwiera stronę Apple Music i dodaje do niej własny interfejs. Kod w tym repozytorium nie obejmuje konta Apple, muzyki, tekstów utworów ani bibliotek zdjęć.
+Słuchaj Apple Music na Android TV lub Google TV, steruj odtwarzaczem pilotem i śledź tekst piosenki obok okładki albo na zdjęciach ze SkyFolio.
 
-## Co zmienia wersja PL
+**Polską adaptację przygotował Codex** na podstawie [AMTV 1.0.9 autorstwa megarohas](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). To niezależny projekt. Apple nie jest jego autorem ani sponsorem.
 
-| Funkcja | Gdzie jest kod |
+| Wersja | Wymagania |
 | --- | --- |
-| Obsługa pilota, logowanie i ustawienia | [MainActivity.java](amtv/src/pl/dom/amtv/MainActivity.java) oraz [tv_core.js](amtv/res/raw/tv_core.js) |
-| Wyświetlanie tekstu zgodnie z pozycją nagrania | [tv_player.js](amtv/res/raw/tv_player.js) |
-| Wyszukiwanie brakujących tekstów w LRCLIB | [LyricsLookup.java](amtv/src/pl/dom/amtv/LyricsLookup.java) |
-| Uruchomienie pokazu i wykrycie powrotu | [Slides.java](amtv/src/pl/dom/amtv/Slides.java) oraz [SlidePlayback.java](amtv/src/pl/dom/amtv/SlidePlayback.java) |
-| Napisy nad pokazem i reakcja na przycisk głośnika | [LyricOverlay.java](amtv/src/pl/dom/amtv/LyricOverlay.java) oraz [MovieSoundService.java](amtv/src/pl/dom/amtv/MovieSoundService.java) |
+| `1.0.9-pl.9` · `pl.dom.amtv` | Android 10 lub nowszy (API 29+), WebView z obsługą Widevine, internet i aktywna subskrypcja Apple Music |
+| Opcjonalny pokaz zdjęć | SkyFolio z własnym albumem, ustawione jako aktywny wygaszacz systemowy. Sprawdzono na Sony BRAVIA z Google TV. |
 
-## Korzystanie z aplikacji
+Muzykę odtwarza [internetowy odtwarzacz Apple](https://music.apple.com/) w systemowym WebView. Aplikacja dodaje interfejs do obsługi pilotem. Telefon nie musi przesyłać dźwięku. Wersja ta nie obsługuje trybu offline, Lossless ani Dolby Atmos. Zmiany po stronie Apple mogą wpływać na działanie klienta.
 
-1. W menu aplikacji Google TV otwórz **AMTV PL** z ikoną nuty. Za pierwszym razem odczekaj kilkanaście sekund.
-2. Kliknij **Zaloguj się**. Na stronie Apple wybierz pole strzałkami w górę lub w dół i naciśnij **OK**. Jeśli zamiast klawiatury widać komunikat o urządzeniu mobilnym, wybierz Gboard jako bieżącą klawiaturę w ustawieniach systemowych telewizora. Ta zmiana dotyczy wszystkich aplikacji.
-3. Dokończ logowanie wyłącznie w oknie Apple. W razie potrzeby potwierdź tożsamość na zaufanym urządzeniu. Żaden klucz programisty Apple nie jest tu potrzebny.
-4. Wybierz **Biblioteka** lub **Szukaj**. Przytrzymanie **OK** otwiera dodatkowe opcje. Po ukryciu przycisków odtwarzacza strzałki w lewo i w prawo przełączają utwory. Przy zaznaczonym pasku postępu przesuwają odtwarzanie o 10 sekund.
-5. **Wstecz** wraca do poprzedniego widoku. Zwykłe wyjście z odtwarzacza wstrzymuje muzykę. Opcje języka, odświeżenia danych i wylogowania są pod ikoną koła zębatego.
+**Repozytorium zawiera źródła i testy.** Aby uzyskać APK, [zbuduj i podpisz aplikację](#kompilacja) własnym kluczem. Wyszukiwanie tekstów w LRCLIB jest domyślnie włączone. Przed pierwszym odtworzeniem możesz je wyłączyć w [ustawieniach](#prywatność).
 
-## Tekst utworu obok okładki
+## Pierwsze uruchomienie
 
-Po rozpoczęciu odtwarzania albumu lub piosenki AMTV PL otwiera zakładkę **Teraz grane**. Teksty są domyślnie włączone. Aby je ukryć lub ponownie pokazać, wybierz ikonę tekstu po prawej stronie rzędu przycisków odtwarzania. Aplikacja zapamięta wybór. Jeśli chcesz widzieć tekst przez cały utwór, wyłącz **Po minucie** pod paskiem postępu.
+1. Otwórz **AMTV PL** na telewizorze. Wybierz **Zaloguj się** i wpisz dane wyłącznie w oknie logowania Apple. Strzałkami **↑ ↓** wybierz pole, a przyciskiem **OK** otwórz klawiaturę. W razie potrzeby potwierdź logowanie na zaufanym urządzeniu.
+2. Jeśli pojawia się prośba o użycie telefonu, wybierz klawiaturę ekranową, np. Gboard, w ustawieniach telewizora. To ustawienie dotyczy wszystkich aplikacji.
+3. Wybierz **Biblioteka** lub **Szukaj** i uruchom utwór. Otworzy się widok **Teraz grane**.
 
-AMTV PL w pierwszej kolejności pobiera tekst z Apple Music. AMTV PL używa czasów słów lub całych wersów dostępnych dla danego nagrania. Po pauzie, przewinięciu i powrocie do odtwarzacza podświetlenie uwzględnia bieżącą pozycję. Jeśli Apple nie udostępnia synchronizacji, aplikacja szuka tego nagrania w [LRCLIB](https://lrclib.net/docs). Wysyła tytuł, wykonawcę, nazwę albumu (jeśli jest dostępna) i czas trwania. Połączenie jest niezależne od logowania do Apple. Serwis widzi adres IP połączenia. Możesz to wyłączyć w **Ustawienia → Szukaj brakujących tekstów w LRCLIB**. W tej wersji opcja jest domyślnie włączona.
+Język zmienisz w **Ustawienia → Język**. Widok biblioteki pobiera do 100 pozycji z każdej głównej kategorii. Widok playlisty ładuje do pięciu stron po 100 utworów. Jeśli brakuje pozycji, spróbuj **Ustawienia → Wersja internetowa**. Naciśnij **Wstecz**, aby wrócić.
 
-Czasy z LRCLIB dotyczą całych wersów. Zależnie od wydania mogą się nieco różnić. Jeśli dopasowano wyłącznie tekst bez synchronizacji, możesz czytać go obok okładki i przewijać strzałkami **↑ ↓** po ukryciu przycisków. Naciśnij **OK**, by ponownie pokazać przyciski. Gdy nie ma dopasowania, zobaczysz komunikat i kolejne utwory z kolejki, o ile są dostępne.
+| Na ekranie | Obsługa pilotem |
+| --- | --- |
+| Listy i albumy | **OK** wybiera pozycję. Przytrzymanie **OK** otwiera dodatkowe opcje tam, gdzie są dostępne. |
+| Ukryte przyciski odtwarzacza | **OK** pokazuje przyciski. **→** przechodzi do następnego utworu. **←** po 8 sekundach wraca na początek utworu, a wcześniej wybiera poprzedni utwór. |
+| Zaznaczony pasek postępu | **← →** przewijają o 10 sekund. |
+| Pokaz zdjęć | Pilot obsługuje SkyFolio. **Wstecz** wraca do AMTV PL, gdzie możesz zmienić utwór. |
 
-## Pokaz zdjęć w SkyFolio
+## Teksty i pokaz zdjęć
 
-Wersja 1.0.9-pl.9 obsługuje SkyFolio ustawione jako wygaszacz na telewizorach Sony BRAVIA z Google TV. Aplikacja używa bieżącego pokazu SkyFolio. Nie potrzebuje dostępu do plików ani do konta OneDrive. Ustawienia wygaszacza dla reszty telewizora pozostają bez zmian.
+Ikona **Tekst utworu** po prawej stronie przycisków odtwarzania steruje tekstem obok okładki. Domyślnie jest włączona. Aplikacja najpierw korzysta z czasów słów lub wersów udostępnianych przez Apple Music. Gdy ich brakuje, może poszukać nagrania w LRCLIB.
 
-- **Włączanie i wyłączanie** — w zakładce **Teraz grane** wybierz **Po minucie** obok przycisku **Pokaz zdjęć** albo wejdź w **Ustawienia → Automatyczny pokaz zdjęć**. Przy ukrytych kontrolkach naciśnij **↓ ↓ → OK**. Szary przełącznik oznacza wyłączenie. AMTV PL pamięta ten wybór po ponownym uruchomieniu. Pokaz nadal można włączyć ręcznie.
-- **Automatycznie** — przy włączonej opcji **Po minucie** (ustawienie domyślne) odłóż pilot na 60 sekund podczas słuchania muzyki. Każde naciśnięcie klawisza obsługiwane przez AMTV PL rozpoczyna odliczanie od nowa. Przy pauzie, logowaniu i poza aplikacją automatyczny start jest wstrzymany.
-- **Od razu** — w zakładce **Teraz grane** zaznacz **Pokaz zdjęć** pod paskiem postępu i naciśnij **OK**. Gdy przyciski są ukryte albo zaznaczony jest przycisk odtwarzania, użyj **↓ ↓ OK**.
-- **Tekst podczas pokazu zdjęć** — ten przełącznik w **Ustawieniach** działa niezależnie od ikony tekstu obok okładki. Podczas pokazu uruchomionego przez AMTV PL w trakcie muzyki u dołu widać aktualny wers i zapowiedź kolejnego. Przy dostępnych czasach słów podkreślenie przesuwa się pod śpiewanym słowem. Gdy brakuje synchronizacji, w przerwie między wersami lub przy pauzie napisy znikają.
-- **Powrót** — w trakcie pokazu naciśnij **Wstecz**. Muzyka gra dalej. Jeżeli opcja **Po minucie** jest włączona, zdjęcia wrócą po kolejnej minucie bezczynności. Żeby przerwać słuchanie, wróć do AMTV PL i naciśnij pauzę.
+- **Tekst zsynchronizowany** podąża za pozycją odtwarzania, także po pauzie i przewinięciu. LRCLIB podaje czasy całych wersów. Różne wydania nagrania mogą się nieco różnić.
+- **Tekst bez czasów** można przewijać przyciskami **↑ ↓** obok okładki, gdy przyciski odtwarzacza znikną. Taki tekst nie pojawia się na zdjęciach.
+- **Brak dopasowania** powoduje wyświetlenie informacji i kolejnych utworów z kolejki, jeśli są dostępne.
+
+### SkyFolio
+
+1. W SkyFolio przygotuj pokaz i ustaw tę aplikację jako aktywny wygaszacz telewizora. AMTV PL nie potrzebuje dostępu do plików ani konta OneDrive. Nie każdy telewizor umożliwia aplikacji uruchomienie wygaszacza.
+2. Podczas słuchania wybierz **Pokaz zdjęć** pod paskiem postępu lub odłóż pilot na 60 sekund. Przy ukrytych przyciskach skrót **↓ ↓ OK** rozpoczyna pokaz od razu. Otwarcie samego SkyFolio nie uruchamia muzyki.
+3. Aby pozostać przy okładce, wyłącz **Po minucie** obok przycisku pokazu lub **Ustawienia → Automatyczny pokaz zdjęć**. Pokaz nadal można uruchomić ręcznie.
+4. W **Ustawienia → Tekst podczas pokazu zdjęć** włącz lub wyłącz napisy niezależnie od tekstu przy okładce. U dołu zdjęcia widać aktualny wers i zapowiedź następnego. Przy dostępnych czasach słów przesuwa się podkreślenie. Pauza i przerwy w śpiewie ukrywają napisy.
 
 ### Dźwięk filmu w pokazie
 
-Wyciszone filmy mogą być wyświetlane z muzyką Apple Music. Przy włączonej usłudze **AMTV PL · Dźwięk filmów SkyFolio** w ustawieniach ułatwień dostępu Google TV aplikacja rozpoznaje przycisk głośnika opisany przez SkyFolio. Kliknięcie włączające dźwięk filmu wstrzymuje muzykę i ukrywa tekst. Kolejne wyciszenie lub powrót do zdjęć wznawia utwór od miejsca pauzy. Aplikacja wznawia tylko utwór, który sama zatrzymała w danym pokazie.
+Wyciszony film może być odtwarzany z muzyką. Jeśli włączysz opcjonalną usługę **AMTV PL · Dźwięk filmów SkyFolio**, aplikacja rozpoznaje kliknięcie ikony głośnika w SkyFolio. Włączenie dźwięku filmu wstrzymuje muzykę. Wyciszenie filmu lub powrót do zdjęć wznawia tylko utwór, który AMTV PL samo zatrzymało.
 
-Usługa jest ograniczona do pakietu SkyFolio. Podczas filmu odbiera zdarzenia zaznaczenia i kliknięcia kontrolki. Nie filtruje klawiszy, nie ma uprawnień do odczytu zawartości okien ani do wykonywania gestów. Nie nagrywa dźwięku. Wykrywanie wymaga, aby SkyFolio przekazało rozpoznawalny opis przycisku głośnika. Zmiana systemowej głośności telewizora nie steruje pauzą. Usługę można wyłączyć w ułatwieniach dostępu niezależnie od napisów.
+Działanie zależy od opisów przycisków udostępnianych przez SkyFolio. Obsługiwane są wybrane opisy polskie i angielskie. Zmiana głośności telewizora nie steruje pauzą. Gdy słychać dwie ścieżki, sprawdź usługę i wyłącz osobny podkład muzyczny w SkyFolio.
 
-SkyFolio samodzielnie wybiera zdjęcia i czas wyświetlania. Warto wybrać album z samymi zdjęciami i wyłączyć własny podkład muzyczny SkyFolio, bo materiały z dźwiękiem mogą przerwać muzykę. Przycisk otwiera systemowy wygaszacz, o ile włączono SkyFolio. Na innych modelach telewizorów ten sposób uruchamiania może być niedostępny.
+## Prywatność
 
-Wersja internetowa Apple może się zmieniać niezależnie od aplikacji. Jeśli zmiany wpłyną na odtwarzanie lub logowanie, klient może wymagać aktualizacji. Dla dużych bibliotek klient wyświetla do 100 pozycji danej kategorii oraz do 500 utworów na liście odtwarzania.
+| Funkcja | Dane i ustawienia |
+| --- | --- |
+| Apple Music | WebView przechowuje sesję Apple i lokalne dane aplikacji, w tym do 12 ostatnich wyszukiwań. Na wspólnym TV inne osoby mogą otworzyć bibliotekę. Użyj **Ustawienia → Wyloguj się z konta Apple**, aby odłączyć konto. |
+| [LRCLIB](https://lrclib.net/docs) | Przy braku synchronizacji aplikacja może przesłać tytuł, wykonawcę, album, jeśli jest znany, i długość nagrania. Dotyczy to również własnych nagrań. Serwis widzi adres IP połączenia i wersję aplikacji. Zapytanie nie zawiera danych logowania Apple. Wyłącz **Ustawienia → Szukaj brakujących tekstów w LRCLIB**, aby zrezygnować. |
+| Napisy nad zdjęciami | W specjalnym dostępie aplikacji w Androidzie zezwól AMTV PL na wyświetlanie nad aplikacjami i na dostęp do statystyk użycia. Android przyznaje szeroki dostęp. AMTV PL lokalnie sprawdza zmiany aktywnego ekranu podczas własnego pokazu, aby ukryć napisy po wyjściu. Nie zapisuje historii użycia aplikacji. |
+| Dźwięk filmów | Wymaga dostępu do statystyk użycia oraz opcjonalnej usługi w ułatwieniach dostępu Androida. Podczas filmu usługa reaguje na zaznaczenie i kliknięcie kontrolek SkyFolio. Nie odczytuje zawartości okien, nie przechwytuje klawiszy, nie wykonuje gestów i nie nagrywa dźwięku. |
 
-## Prywatność i usuwanie
+Jeśli napisy są widoczne wyłącznie przy okładce, sprawdź obie zgody Androida i uruchom pokaz z poziomu AMTV PL. Zgody możesz cofnąć osobno. Zwykłe odtwarzanie muzyki nie wymaga tych specjalnych uprawnień.
 
-AMTV PL korzysta z internetu. Napisy podczas pokazu wymagają zezwolenia Androida na wyświetlanie nad innymi aplikacjami. Do rozpoznania, czy na ekranie jest nadal pokaz SkyFolio, potrzebny jest również dostęp do statystyk użycia aplikacji. Android przyznaje w ten sposób szerszy dostęp. AMTV PL sprawdza lokalnie zmiany aktywnego ekranu podczas własnego pokazu, aby ukryć napisy po wyjściu. Pilot pozostaje do dyspozycji SkyFolio. Nie zapisuje i nie przesyła historii użycia aplikacji. Samodzielne otwarcie SkyFolio nie włącza muzyki. Obie zgody można cofnąć w ustawieniach specjalnego dostępu aplikacji w Google TV.
+Gdy po zalogowaniu odtwarzacz nie widzi sesji, aplikacja może udostępnić mu wybrane pliki cookie logowania w obrębie domeny Apple Music na tym samym telewizorze. Debugowanie WebView i kopie zapasowe Androida są wyłączone. Dziennik Androida może zawierać godziny odtwarzania, stan logowania i kody błędów.
 
-Aplikacja nie używa zewnętrznego serwera logowania programisty. WebView przechowuje sesję Apple i lokalne dane aplikacji. Jeśli po udanym logowaniu sesja została tylko w oknie autoryzacji, aplikacja udostępnia ją odtwarzaczowi w tej samej przeglądarce na TV, w obrębie music.apple.com. Stosuje przy tym zabezpieczenia i termin ważności z przeglądarki. Nie przenosi sesji na inne urządzenia. Debugowanie WebView oraz kopia zapasowa aplikacji są wyłączone. Zrzuty ekranu są zablokowane. Diagnostyka wersji testowej rejestruje w lokalnym dzienniku Androida m.in. stan odtwarzacza, nazwy hostów Apple oraz kody błędów. Nie rejestruje wpisywanych wartości.
+Opcja **Odśwież dane** czyści pamięć podręczną biblioteki i rekomendacji. Pełne usunięcie danych lokalnych jest dostępne w ustawieniach Androida dla AMTV PL. W zgłoszeniach błędów pomijaj dane konta, surowe logi, identyfikatory urządzeń i prywatne zdjęcia.
 
-Na wspólnym telewizorze z biblioteki mogą korzystać inne osoby. Aby odłączyć konto, wybierz **Ustawienia → Wyloguj się z konta Apple**. Jeśli przed usunięciem aplikacji chcesz usunąć wszystkie dane lokalne, wejdź w **Ustawienia Google TV → Aplikacje → AMTV PL → Wyczyść dane**. W tym samym menu możesz odinstalować aplikację.
+## Kompilacja
 
-## Aktualizacja
+Uruchamiaj polecenia w katalogu głównym repozytorium. Potrzebujesz JDK 17 (`JAVA_HOME`), Android SDK (`ANDROID_HOME`) z Platform 36 i Build Tools 36.0.0, Bash, `curl`, `unzip`, `zip` i `shasum`. Do utworzenia klucza poniższą metodą potrzebny jest również OpenSSL. Skrypt pobiera AndroidX WebKit 1.10.0 i sprawdza sumę SHA-256.
 
-Przed instalacją aktualizacji przejdź do ekranu głównego Google TV. Zamknięcie działającej aplikacji w trakcie aktualizacji może przywrócić ostatnio wybrane wejście HDMI i wybudzić podłączone urządzenie przez HDMI-CEC.
+**1. Wskaż własny klucz.** Skrypt oczekuje magazynu PKCS12 z aliasem `amtvpl` i pliku z hasłem. Przechowuj oba pliki poza repozytorium. Ustaw ścieżki w każdej nowej sesji terminala.
 
-## Informacje dla programisty
+```sh
+export KEYSTORE="$HOME/.amtv-pl/amtv-pl.p12"
+export KEY_PASSWORD_FILE="$HOME/.amtv-pl/signing.pass"
+```
 
-Pakiet to `pl.dom.amtv`. W repozytorium znajdziesz źródła i skrypt kompilacji w katalogu `amtv`, a testy z symulacją MusicKit w katalogu `test`. Klucz podpisujący i hasło znajdują się poza repozytorium. Podpis musi pozostać ten sam w kolejnych aktualizacjach Androida. Kompilacja z nowym kluczem wymaga osobnego identyfikatora pakietu albo odinstalowania dotychczasowej aplikacji i ponownego logowania.
+**2. Tylko przy pierwszej kompilacji, jeśli nie masz klucza**, utwórz go poza katalogiem projektu. Poniższe polecenia zatrzymają się, jeśli katalog już istnieje. Zachowaj klucz i hasło do przyszłych aktualizacji.
 
-Do zbudowania własnego APK są potrzebne JDK 17, Android SDK Platform 36, Build Tools 36.0.0, Bash, curl, unzip, zip i shasum. Skrypt pobiera AndroidX WebKit z repozytorium Google i sprawdza jego sumę SHA-256. Ustaw `JAVA_HOME` i `ANDROID_HOME` zgodnie z lokalną instalacją. `KEYSTORE` oraz `KEY_PASSWORD_FILE` powinny wskazywać pełne ścieżki do prywatnego magazynu PKCS12 z aliasem `amtvpl` i osobnego pliku z jego hasłem. Oba pliki przechowuj poza katalogiem źródeł.
+```sh
+(
+  set -eu
+  umask 077
+  mkdir "$HOME/.amtv-pl"
+  openssl rand -hex 32 > "$KEY_PASSWORD_FILE"
+  "$JAVA_HOME/bin/keytool" -genkeypair -alias amtvpl -keyalg RSA -keysize 3072 \
+    -validity 10000 -dname "CN=AMTV PL" -storetype PKCS12 \
+    -keystore "$KEYSTORE" -storepass:file "$KEY_PASSWORD_FILE"
+)
+```
+
+**3. Zbuduj APK.** [Skrypt](amtv/build-pl.sh) podpisze aplikację i sprawdzi podpis oraz wyrównanie pliku.
 
 ```sh
 bash amtv/build-pl.sh
-cd test
-npm ci --ignore-scripts
-node remote.cjs
-node lyrics.cjs
-node popup.cjs
-bash session.sh
 ```
 
-Skrypt zapisuje podpisaną aplikację w `amtv/build/AMTV-PL.apk` i sprawdza podpis. Testy wykonano z Node.js 24 i jsdom. Obejmują lokalizację, działanie pilota, powrót po anulowaniu logowania, bibliotekę, ustawienia, wyszukiwanie i usuwanie pamięci podręcznej. Test sesji sprawdza na sztucznych danych dopuszczalne domeny, ścieżkę, wymóg HTTPS i zachowanie atrybutów sesji. Test pokazu używa symulowanego zegara i odtwarza m.in. przejście z wygaszacza do galerii SkyFolio, anulowanie, pauzę i powrót do AMTV. Testy lokalne nie używają konta Apple ani nie potwierdzają działania transmisji muzycznej.
+### Instalacja i aktualizacja
 
-## Pochodzenie kodu i licencje
+Plik wynikowy to `amtv/build/AMTV-PL.apk`. Przy aktualizacji użyj tego samego klucza co poprzednio. Jeśli podpis jest inny, Android odrzuci aktualizację. Odinstalowanie aplikacji usuwa jej lokalne dane.
 
-Kod bazowy pochodzi z [AMTV 1.0.9 autorstwa megarohas](https://github.com/megarohas/apple-music-android-tv/tree/764ee1527677607aeeadb8ace1ca5454c00aa199). Zachowano oryginalną [licencję MIT](LICENSE), [informacje o autorach i modyfikacjach](amtv/NOTICE) oraz [Apache License 2.0](amtv/Apache-2.0.txt) dla komponentów wymienionych w NOTICE.
+Przed aktualizacją przejdź na ekran główny Google TV. Zamknięcie działającej aplikacji w trakcie instalacji może przywrócić ostatnio wybrane wejście HDMI i wybudzić podłączone urządzenie przez HDMI-CEC.
 
-Projekt jest niezależny od Apple. Licencje komponentów nie przyznają praw do usług Apple, nagrań, okładek ani tekstów piosenek. Przed ewentualnym rozpowszechnianiem potrzebna jest osobna ocena zasad korzystania z tych usług i treści, w szczególności [warunków Apple Media Services dla Polski](https://www.apple.com/legal/internet-services/itunes/pl/terms.html).
+Jeśli korzystasz z ADB i masz podłączony tylko jeden autoryzowany telewizor, możesz zainstalować APK z katalogu głównego projektu.
+
+```sh
+adb devices
+adb install -r amtv/build/AMTV-PL.apk
+```
+
+### Testy
+
+Po kompilacji uruchom testy. Użyto Node.js 24 i npm. Skrypt Java korzysta z plików utworzonych podczas kompilacji.
+
+```sh
+npm ci --ignore-scripts --prefix test
+node test/remote.cjs
+node test/lyrics.cjs
+node test/popup.cjs
+bash test/session.sh
+```
+
+Lokalne testy symulują MusicKit, logowanie i użycie pilota. Sprawdzają też działanie napisów, pauzy przy filmach, dopasowanie tekstów i przejścia między odtwarzaczem a pokazem. Nie wymagają konta Apple. Odtwarzanie na żywo i integrację z wygaszaczem trzeba sprawdzić na docelowym urządzeniu.
+
+## Kod i licencje
+
+[AGENTS.md](AGENTS.md) opisuje strukturę projektu i sposób pracy z kodem. Obsługa odtwarzacza znajduje się w [tv_player.js](amtv/res/raw/tv_player.js), a współpraca ze SkyFolio w [SlidePlayback.java](amtv/src/pl/dom/amtv/SlidePlayback.java).
+
+Zachowano [licencję MIT oryginalnego projektu](LICENSE), [informacje o autorach i zmianach](amtv/NOTICE) oraz [licencję Apache 2.0](amtv/Apache-2.0.txt) dla wymienionych komponentów. Repozytorium nie zawiera nagrań, katalogu tekstów piosenek ani zdjęć użytkowników. Licencje kodu nie przyznają praw do usług ani treści. Korzystanie z Apple Music podlega [warunkom Apple](https://www.apple.com/legal/internet-services/itunes/pl/terms.html).
